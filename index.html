@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zenith To-Do</title>
+    <meta name="description" content="A premium, smart to-do list manager with deadlines, reminders, and cloud sync features.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Phosphor Icons for premium lightweight icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="header-left">
+                <h1>Zenith</h1>
+                <span class="badge sync-badge"><i class="ph ph-cloud-check"></i> Synced</span>
+            </div>
+            <div class="header-right">
+                <button id="themeToggle" class="icon-btn" aria-label="Toggle Theme"><i class="ph ph-moon"></i></button>
+            </div>
+        </header>
+
+        <section class="task-input-section">
+            <form id="taskForm" class="task-form">
+                <div class="input-group">
+                    <input type="text" id="taskInput" placeholder="What needs to be done?" required autocomplete="off">
+                </div>
+                <div class="advanced-inputs">
+                    <div class="input-group minor">
+                        <i class="ph ph-calendar-blank"></i>
+                        <input type="datetime-local" id="deadlineInput" aria-label="Task Deadline">
+                    </div>
+                </div>
+                <button type="submit" class="primary-btn">
+                    <i class="ph ph-plus-circle"></i> Add Task
+                </button>
+            </form>
+        </section>
+
+        <section class="filters-section">
+            <div class="tabs" id="filterTabs">
+                <button class="tab active" data-filter="all">All Tasks</button>
+                <button class="tab" data-filter="pending">Pending</button>
+                <button class="tab" data-filter="completed">Completed</button>
+            </div>
+            <div class="stats">
+                <span id="taskStats">0 tasks remaining</span>
+            </div>
+        </section>
+
+        <main class="task-list-section">
+            <ul id="taskList" class="task-list">
+                <!-- Tasks will be injected here -->
+            </ul>
+            <div id="emptyState" class="empty-state hidden">
+                <div class="empty-icon"><i class="ph ph-check-circle"></i></div>
+                <h3>All caught up!</h3>
+                <p>You have no tasks right now. Take a break or add a new one.</p>
+            </div>
+        </main>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
